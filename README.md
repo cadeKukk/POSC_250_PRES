@@ -1,5 +1,13 @@
 # Government Technology Implementation Analysis: A Comprehensive Multi-Database Study
 
+## Read the paper
+
+[![First page of Artificially Unintelligent](docs/screenshots/paper.png)](POSC%20250%20Research%20paper%202.pdf)
+
+[Download Artificially Unintelligent](POSC%20250%20Research%20paper%202.pdf), the POSC 250 paper dated November 28, 2024. The preview comes directly from the committed PDF.
+
+The repository also contains [collector setup instructions](gov_analysis/README.md) and the animation scripts under `manimlib.py/`. Start with the paper to see the research question and reported findings. The source code is supporting material, not a bundled reproduction of every dataset discussed below.
+
 ## 📋 Executive Summary
 
 This repository contains a comprehensive Political Science 250 research project examining government technology implementation and performance metrics across multiple jurisdictions. The study employs rigorous academic methodologies and leverages data from 141 national and international databases.
