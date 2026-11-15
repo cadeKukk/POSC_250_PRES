@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# API keys
+.env
+
+# Collector output (gov_analysis/src/main.py writes CSVs here)
+gov_analysis/data/
+
+# ManimGL render output
+videos/
+images/
+media/

@@ -8,6 +8,46 @@
 
 The repository also contains [collector setup instructions](gov_analysis/README.md) and the animation scripts under `manimlib.py/`. Start with the paper to see the research question and reported findings. The source code is supporting material, not a bundled reproduction of every dataset discussed below.
 
+## Presentation animations
+
+The paper was presented with animations written for [ManimGL](https://github.com/3b1b/manim). The scripts are in [`manimlib.py/`](manimlib.py) (a folder, despite the name). These frames come from rendering the committed scripts; the numbers each chart plots are the ones written in its script.
+
+| | |
+|---|---|
+| ![Slide stating the null hypothesis, that better technology has no significant impact on the quality of governance, and the alternative hypothesis, that it does not lead to better governance due to misuse and lack of understanding](docs/screenshots/scenes/hypotheses.png) | ![Diagram reading Lack of technological literacy, with arrows from Better technology up to it and down to Better government](docs/screenshots/scenes/causal-mechanism.png) |
+| `HO_HA.py`: the two hypotheses | `outro1.py`: the causal mechanism |
+| ![Horizontal bar chart titled Government Technology Adoption Rate, all stats are self-reported, with 27 countries from Singapore at 80% to Peru at 11% and the U.S. row outlined](docs/screenshots/scenes/satisfaction-by-country.png) | ![Line chart from 2005 to 2023 with one curve each for nine technologies, from artificial intelligence to virtual reality, on a 0 to 100% axis](docs/screenshots/scenes/technology-adoption.png) |
+| `satisfaction.py`: adoption rate by country | `safety.py`: nine technologies over time |
+| ![Two pairs of overlapping curves labelled average Democrat and average Republican, for 1994 and 2017, with the 2017 pair further apart](docs/screenshots/scenes/ideology-distribution.png) | ![Bar chart titled Why people don't share their political views, with five reasons; Won't be listened to is the tallest at 85%](docs/screenshots/scenes/political-silence.png) |
+| `anotherComm.py`: ideology distributions, 1994 and 2017 | `commReason.py`: reasons for political silence |
+| ![An input arrow into a box and an output arrow out of it; the box is opened to show four stacked layers, one marked FIX](docs/screenshots/scenes/black-box.png) | |
+| `black_box.py`: opening the black box | |
+
+### Render a scene
+
+Install ManimGL and FFmpeg, then run a script from inside the folder with its scene class:
+
+```bash
+pip install manimgl
+cd manimlib.py
+manimgl HO_HA.py HypothesisAnimation -w --hd
+```
+
+| Script | Scene class | Notes |
+|---|---|---|
+| `HO_HA.py` | `HypothesisAnimation` | |
+| `outro1.py` | `TechLiteracyScene` | |
+| `satisfaction.py` | `SatisfactionGraph` | |
+| `safety.py` | `SatisfactionGraph` | |
+| `techno_US.py` | `SatisfactionGraph` | Same file contents as `safety.py` |
+| `anotherComm.py` | `IdeologyDistribution` | |
+| `commReason.py` | `PoliticalSilenceReasons` | |
+| `black_box.py` | `BlackBoxAnimation` | |
+| `regres1.py` | `TechLiteracyRegression` | Also needs SciPy and a LaTeX install (it typesets equations) |
+| `QR_Test.py` | `QRCode` | Loads `qr_code.png`, which is not in the repository |
+
+Checked on November 15, 2026 with ManimGL 1.7.2 and Python 3.11 on macOS: the first eight rendered to video. `regres1.py` and `QR_Test.py` were not rendered, for the reasons in the table.
+
 ## 📋 Executive Summary
 
 This repository contains a comprehensive Political Science 250 research project examining government technology implementation and performance metrics across multiple jurisdictions. The study employs rigorous academic methodologies and leverages data from 141 national and international databases.
@@ -90,14 +130,18 @@ This repository is specifically designed for researchers and analysts to:
 ## 📁 Repository Architecture
 
 ```
-├── Research Paper 2.pdf                 # Primary research document
-├── gov_analysis/                         # Data analysis pipeline
-│   ├── web_scraping/                     # Automated data collection scripts
-│   ├── data_processing/                  # Raw data transformation scripts
-│   └── statistical_models/               # Analytical model implementations
-├── manimlib.py/                          # Custom Manim implementations
-│   └── government_animations/            # Visualization modules
-└── README.md                             # Project documentation
+├── POSC 250 Research paper 2.pdf     # The paper
+├── docs/screenshots/                 # README images
+├── gov_analysis/                     # Data collectors
+│   ├── README.md                     # Setup instructions
+│   ├── requirements.txt
+│   ├── run.sh
+│   ├── .env.example                  # Name of the API key variable the code reads
+│   └── src/
+│       ├── main.py                   # Runs the collectors
+│       └── collectors/               # data.gov, World Bank and UN E-Government collectors
+├── manimlib.py/                      # ManimGL scene scripts (one scene per file)
+└── README.md
 ```
 
 ## 🔄 Replication & Updates
