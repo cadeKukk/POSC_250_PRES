@@ -8,6 +8,53 @@
 
 The repository also contains [collector setup instructions](gov_analysis/README.md) and the animation scripts under `manimlib.py/`. Start with the paper to see the research question and reported findings. The source code is supporting material, not a bundled reproduction of every dataset discussed below.
 
+## What the paper asks and finds
+
+The question: does better technology lead to better government? This section summarises the paper; page numbers refer to the PDF.
+
+**Hypotheses** (p. 7)
+
+- H₀: better technology has no significant impact on the quality of governance.
+- Hᵃ: better technology does not lead to better governance, because of misuse and a lack of understanding.
+
+**Variables** (pp. 9–10)
+
+| Role | In the paper | Measured with |
+|---|---|---|
+| Independent | Technological advancement | Internet penetration, ICT infrastructure, e-government adoption scores; in the model, perceived technology adoption (TA) |
+| Dependent | Governance quality | Corruption Perceptions Index, World Governance Indicators, public trust surveys; in the model, self-reported government satisfaction (GS) |
+| Causal mechanism | Human capital | World Bank Human Capital Index (HCI) and self-reported statistics |
+
+**Models** (p. 10)
+
+Basic:
+
+```math
+GS_i = \beta_0 + \beta_1 TA_i + \beta_2 HCI_i + \epsilon_i
+```
+
+Extended, with an interaction between technology adoption and human capital:
+
+```math
+GS_i = \beta_0 + \beta_1 TA_i + \beta_2 HCI_i + \beta_3 (TA_i \times HCI_i) + \epsilon_i
+```
+
+```mermaid
+flowchart LR
+    TA["Technology adoption (TA)"] -->|β1| GS["Government satisfaction (GS)"]
+    HCI["Human capital (HCI)"] -->|β2| GS
+    TA --> X["Interaction TA × HCI"]
+    HCI --> X
+    X -->|β3, extended model only| GS
+```
+
+**Findings** (pp. 10, 13)
+
+- Technology adoption and governance quality show a weak positive correlation that is "neither strong nor consistent", which the paper reads as support for the null hypothesis: technology alone does not significantly improve governance.
+- Self-reported government satisfaction and perceived technology adoption are linked at a statistically significant level.
+- With countries adjusted for their human capital, the paper reports a "razor thin" significance: p = 0.043178, under the 0.05 threshold.
+- The conclusion: better technology alone does not lead to better governance; ethical use, digital literacy and public trust decide whether it helps.
+
 ## Presentation animations
 
 The paper was presented with animations written for [ManimGL](https://github.com/3b1b/manim). The scripts are in [`manimlib.py/`](manimlib.py) (a folder, despite the name). These frames come from rendering the committed scripts; the numbers each chart plots are the ones written in its script.

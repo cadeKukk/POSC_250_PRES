@@ -25,10 +25,9 @@ source venv/bin/activate  # On Unix/macOS
 pip install -r requirements.txt
 ```
 
-3. Create a .env file with necessary API keys:
+3. Copy `.env.example` to `.env` and add your data.gov API key (the only key the code reads):
 ```
 DATA_GOV_API_KEY=your_key_here
-CENSUS_API_KEY=your_key_here
 ```
 
 ## Usage
