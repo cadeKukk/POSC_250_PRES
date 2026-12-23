@@ -36,6 +36,11 @@ Run the main collector:
 python src/main.py
 ```
 
+Run the tests (no network needed):
+```bash
+python -m unittest discover tests
+```
+
 ## The paper's variables from the World Bank API
 
 The World Bank API serves a measure for each of the paper's three variables, with no API key:
@@ -82,7 +87,7 @@ TCD               8.343                0.300                    -1.287
 
 The count is the countries with a 2020 value for all three. This is a starting point for your own analysis, not the dataset behind the paper's results.
 
-The World Bank has archived the older code `GE.EST`, which `src/collectors/world_bank_collector.py` still requests. [Pull request #1](https://github.com/cadeKukk/POSC_250_PRES/pull/1) switches it to `GOV_WGI_GE.EST`.
+The World Bank has archived the older code `GE.EST`; `src/collectors/world_bank_collector.py` uses `GOV_WGI_GE.EST`.
 
 ## Data Sources
 - data.gov APIs
