@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
@@ -45,5 +46,6 @@ class UNEGovCollector:
         if not df.empty:
             timestamp = datetime.now().strftime("%Y%m%d")
             filename = f"data/raw/un_{category}_{timestamp}.csv"
+            os.makedirs(os.path.dirname(filename), exist_ok=True)
             df.to_csv(filename, index=False)
             print(f"Saved UN {category} data to {filename}")
