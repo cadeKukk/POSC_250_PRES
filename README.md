@@ -55,6 +55,8 @@ flowchart LR
 - With countries adjusted for their human capital, the paper reports a "razor thin" significance: p = 0.043178, under the 0.05 threshold.
 - The conclusion: better technology alone does not lead to better governance; ethical use, digital literacy and public trust decide whether it helps.
 
+To look at the question with current data, [a short script](gov_analysis/README.md#the-papers-variables-from-the-world-bank-api) pulls internet use, human capital and government effectiveness for 163 countries from the World Bank.
+
 ## Presentation animations
 
 The paper was presented with animations written for [ManimGL](https://github.com/3b1b/manim). The scripts are in [`manimlib.py/`](manimlib.py) (a folder, despite the name). These frames come from rendering the committed scripts; the numbers each chart plots are the ones written in its script.
